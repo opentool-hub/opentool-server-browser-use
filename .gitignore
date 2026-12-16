@@ -1,0 +1,42 @@
+# Python environments and bytecode
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+
+# Python packaging and PyInstaller outputs
+*.egg-info/
+.eggs/
+build/
+dist/
+*.spec
+*.ots
+
+# Test and tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Local upstream checkout (dependencies are installed via pyproject.toml)
+/vendor/
+
+# Local secrets and browser data; keep example environment files
+.env
+.env.*
+!.env.example
+!.env.*.example
+/profiles/
+/browser-profiles/
+*.log
+
+# OS and editor files
+.DS_Store
+._*
+.idea/
+.vscode/
+*.swp
+*.swo

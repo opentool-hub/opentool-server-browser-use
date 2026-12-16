@@ -1,0 +1,724 @@
+{
+  "opentool": "1.1.0",
+  "info": {
+    "title": "browser",
+    "version": "0.1.2"
+  },
+  "functions": [
+    {
+      "name": "start",
+      "description": "Optionally start an isolated browser session with custom settings. Use the returned sessionId for subsequent calls. For direct browsing, call navigate without calling start.",
+      "parameters": [
+        {
+          "name": "headless",
+          "schema": {
+            "type": "boolean"
+          },
+          "required": false
+        },
+        {
+          "name": "profile",
+          "schema": {
+            "type": "string"
+          },
+          "required": false
+        }
+      ],
+      "return": {
+        "name": "result",
+        "schema": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "sessionId": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "sessionId"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "error": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "recovery": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "retryable",
+                    "recovery"
+                  ]
+                }
+              },
+              "required": [
+                "error"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "navigate",
+      "description": "Open an HTTP(S) URL and return page state and sessionId. No start call is needed: a missing session is created automatically. Omit sessionId to use the shared default session, or supply a stable name to isolate your browser.",
+      "parameters": [
+        {
+          "name": "sessionId",
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Session ID from start/navigate, or a stable custom name. Omit to use the shared default session. Only navigate creates missing sessions."
+          },
+          "required": false
+        },
+        {
+          "name": "url",
+          "schema": {
+            "type": "string"
+          },
+          "required": true
+        }
+      ],
+      "return": {
+        "name": "result",
+        "schema": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "dom": {
+                  "type": "string"
+                },
+                "elements": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "elementId": {
+                        "type": "string"
+                      },
+                      "index": {
+                        "type": "integer"
+                      },
+                      "tag": {
+                        "type": "string"
+                      },
+                      "text": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "elementId",
+                      "index",
+                      "tag",
+                      "text"
+                    ]
+                  }
+                },
+                "sessionId": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "url",
+                "title",
+                "dom",
+                "elements",
+                "sessionId"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "error": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "recovery": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "retryable",
+                    "recovery"
+                  ]
+                }
+              },
+              "required": [
+                "error"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "getState",
+      "description": "Get the current DOM and interactive elements. Refresh element IDs after page changes.",
+      "parameters": [
+        {
+          "name": "sessionId",
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Session ID from start/navigate, or a stable custom name. Omit to use the shared default session. Only navigate creates missing sessions."
+          },
+          "required": false
+        }
+      ],
+      "return": {
+        "name": "result",
+        "schema": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "dom": {
+                  "type": "string"
+                },
+                "elements": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "elementId": {
+                        "type": "string"
+                      },
+                      "index": {
+                        "type": "integer"
+                      },
+                      "tag": {
+                        "type": "string"
+                      },
+                      "text": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "elementId",
+                      "index",
+                      "tag",
+                      "text"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "url",
+                "title",
+                "dom",
+                "elements"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "error": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "recovery": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "retryable",
+                    "recovery"
+                  ]
+                }
+              },
+              "required": [
+                "error"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "click",
+      "description": "Click an element from the latest page state.",
+      "parameters": [
+        {
+          "name": "sessionId",
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Session ID from start/navigate, or a stable custom name. Omit to use the shared default session. Only navigate creates missing sessions."
+          },
+          "required": false
+        },
+        {
+          "name": "elementId",
+          "schema": {
+            "type": "string"
+          },
+          "required": true
+        }
+      ],
+      "return": {
+        "name": "result",
+        "schema": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "ok": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "ok"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "error": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "recovery": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "retryable",
+                    "recovery"
+                  ]
+                }
+              },
+              "required": [
+                "error"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "type",
+      "description": "Replace the text in an element from the latest page state.",
+      "parameters": [
+        {
+          "name": "sessionId",
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Session ID from start/navigate, or a stable custom name. Omit to use the shared default session. Only navigate creates missing sessions."
+          },
+          "required": false
+        },
+        {
+          "name": "elementId",
+          "schema": {
+            "type": "string"
+          },
+          "required": true
+        },
+        {
+          "name": "text",
+          "schema": {
+            "type": "string"
+          },
+          "required": true
+        }
+      ],
+      "return": {
+        "name": "result",
+        "schema": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "ok": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "ok"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "error": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "recovery": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "retryable",
+                    "recovery"
+                  ]
+                }
+              },
+              "required": [
+                "error"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "scroll",
+      "description": "Scroll the current page by a positive number of pixels.",
+      "parameters": [
+        {
+          "name": "sessionId",
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Session ID from start/navigate, or a stable custom name. Omit to use the shared default session. Only navigate creates missing sessions."
+          },
+          "required": false
+        },
+        {
+          "name": "direction",
+          "schema": {
+            "type": "string",
+            "enum": [
+              "up",
+              "down",
+              "left",
+              "right"
+            ]
+          },
+          "required": true
+        },
+        {
+          "name": "amount",
+          "schema": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "required": true
+        }
+      ],
+      "return": {
+        "name": "result",
+        "schema": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "ok": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "ok"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "error": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "recovery": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "retryable",
+                    "recovery"
+                  ]
+                }
+              },
+              "required": [
+                "error"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "screenshot",
+      "description": "Return the current viewport as a Base64 PNG.",
+      "parameters": [
+        {
+          "name": "sessionId",
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Session ID from start/navigate, or a stable custom name. Omit to use the shared default session. Only navigate creates missing sessions."
+          },
+          "required": false
+        }
+      ],
+      "return": {
+        "name": "result",
+        "schema": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "mimeType": {
+                  "type": "string"
+                },
+                "data": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "mimeType",
+                "data"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "error": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "recovery": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "retryable",
+                    "recovery"
+                  ]
+                }
+              },
+              "required": [
+                "error"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "evaluate",
+      "description": "Evaluate a JavaScript arrow function in the current page and return its result as JSON text.",
+      "parameters": [
+        {
+          "name": "sessionId",
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Session ID from start/navigate, or a stable custom name. Omit to use the shared default session. Only navigate creates missing sessions."
+          },
+          "required": false
+        },
+        {
+          "name": "script",
+          "schema": {
+            "type": "string"
+          },
+          "required": true
+        }
+      ],
+      "return": {
+        "name": "result",
+        "schema": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "valueJson": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "valueJson"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "error": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "recovery": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "retryable",
+                    "recovery"
+                  ]
+                }
+              },
+              "required": [
+                "error"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "stop",
+      "description": "Close a browser session and release its resources.",
+      "parameters": [
+        {
+          "name": "sessionId",
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Session ID from start/navigate, or a stable custom name. Omit to use the shared default session. Only navigate creates missing sessions."
+          },
+          "required": false
+        }
+      ],
+      "return": {
+        "name": "result",
+        "schema": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "closed": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "closed"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "error": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "recovery": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "retryable",
+                    "recovery"
+                  ]
+                }
+              },
+              "required": [
+                "error"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
